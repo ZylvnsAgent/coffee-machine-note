@@ -18,6 +18,8 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
         with open(out, "w", encoding="utf-8") as f:
             f.write(LINE + "\n")
+        os.chmod(out, 0o644)
+        print(LINE)
     except Exception as exc:  # never fail the grade run
         print(LINE, "(", exc, ")")
 
